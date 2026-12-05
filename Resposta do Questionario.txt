@@ -1,0 +1,19 @@
+1 - Por que o comando docker compose up -d --build exige a flag --build sempre que alteramos o Dockerfile?
+\-A flag --build força o Docker Compose a ignorar o cache de imagens anteriores e recompilar o projeto aplicando todas as modificações recentes feitas no Dockerfile.
+
+2 - Na arquitetura de rede criada pelo Docker Compose, por que o arquivo config.php deve usar 'db' em vez de 'localhost' na variável $host?
+\-Como os contêineres são isolados e cada um possui o seu próprio localhost, usar o nome do serviço ('db') permite que o sistema utilize o recurso de resolução de nomes interno da rede do Docker para localizar o banco de dados.
+
+3 - Qual é a função da pasta especial /docker-entrypoint-initdb.d/ dentro do contêiner oficial do mysql:8.0?
+\-Ela serve para rodar automaticamente arquivos de script (como .sql) na primeira inicialização do contêiner, populando o banco de dados com as tabelas e dados iniciais.
+
+4 - O que acontece com os registros cadastrados no banco de dados quando executamos docker compose down (sem a flag -v), considerando que configuramos um volume nomeado (volumes:) no docker-compose.yml?
+\- Os dados continuam salvos com segurança. O comando apenas remove os contêineres e a rede criada, preservando intacto o volume nomeado onde as informações do banco estão guardadas.
+
+5 - Ao tentar subir o projeto, o terminal exibiu o erro: Bind for 0.0.0.0:8080 failed: port is already allocated. Cite duas causas possíveis para esse erro no laboratório e como resolver cada uma delas:
+|
+\- Causa 1: Outro software ou processo no computador já está usando a porta 8080.
+|
+\- Causa 2: Um contêiner antigo da máquina ainda está rodando em segundo plano e ocupando a mesma porta.
+|
+\- Como resolver: Mude a porta de acesso externo no arquivo docker-compose.yml (por exemplo, de "8080:80" para "8081:80").
